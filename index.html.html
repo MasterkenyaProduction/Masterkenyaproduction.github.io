@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Masterke Production</title>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#0f0f0f;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* HEADER */
+
+        header{
+            width:100%;
+            position:fixed;
+            top:0;
+            left:0;
+            padding:15px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:rgba(0,0,0,0.7);
+            backdrop-filter:blur(10px);
+            z-index:1000;
+        }
+
+        /* LOGO */
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .logo img{
+            width:60px;
+            height:60px;
+            object-fit:cover;
+            border-radius:50%;
+        }
+
+        .logo span{
+            font-size:24px;
+            font-weight:bold;
+            color:#00ffcc;
+        }
+
+        /* NAV */
+
+        nav{
+            display:flex;
+            gap:25px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#00ffcc;
+        }
+
+        .menu{
+            display:none;
+            font-size:30px;
+            cursor:pointer;
+            color:white;
+        }
+
+        /* HERO */
+
+.hero{
+    height:100vh;
+    animation:slide 15s infinite;
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+@keyframes slide{
+
+    0%{
+        background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('images/d.jpg');
+        background-size:cover;
+        background-position:center;
+    }
+
+    33%{
+        background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('images/gr.jpg');
+        background-size:cover;
+        background-position:center;
+    }
+
+    66%{
+        background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('images/j.jpg');
+        background-size:cover;
+        background-position:center;
+    }
+
+    100%{
+        background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('images/k.jpg');
+        background-size:cover;
+        background-position:center;
+    }
+}
+
+        .hero-content h1{
+            font-size:70px;
+            margin-bottom:20px;
+        }
+
+        .hero-content span{
+            color:#00ffcc;
+        }
+
+        .hero-content p{
+            max-width:700px;
+            margin:auto;
+            line-height:1.7;
+            font-size:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:15px 35px;
+            background:#00ffcc;
+            color:black;
+            text-decoration:none;
+            border-radius:40px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+            transform:scale(1.05);
+        }
+
+        /* SECTIONS */
+
+        section{
+            padding:100px 8%;
+        }
+
+        .title{
+            text-align:center;
+            font-size:40px;
+            margin-bottom:60px;
+            color:#00ffcc;
+        }
+
+        /* SERVICES */
+.services{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+        .card{
+            background:#1a1a1a;
+            border-radius:20px;
+            overflow:hidden;
+            transition:0.4s;
+            cursor:pointer;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:20px;
+        }
+
+        .card-content h3{
+            color:#00ffcc;
+            margin-bottom:10px;
+        }
+
+        .card-content p{
+            color:#ccc;
+            line-height:1.6;
+        }
+
+        /* GALLERY */
+
+        .gallery{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .gallery img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            border-radius:20px;
+            transition:0.3s;
+        }
+
+        .gallery img:hover{
+            transform:scale(1.03);
+        }
+
+        /* CONTACT */
+
+        .contact{
+            text-align:center;
+        }
+
+        .contact p{
+            margin:15px 0;
+            font-size:18px;
+        }
+
+        /* FOOTER */
+
+        footer{
+            text-align:center;
+            padding:30px;
+            background:black;
+            color:#888;
+        }
+
+        /* POPUP */
+
+        .popup{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.8);
+            justify-content:center;
+            align-items:center;
+            z-index:2000;
+        }
+
+.popup-content{
+    background:#111;
+    width:90%;
+    max-width:600px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    position:relative;
+
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+        .popup-content img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            border-radius:15px;
+            margin-bottom:20px;
+        }
+
+        .popup-content h2{
+            color:#00ffcc;
+            margin-bottom:20px;
+        }
+
+        .popup-content p{
+            margin:10px 0;
+            font-size:18px;
+        }
+
+        .close{
+            position:absolute;
+            top:15px;
+            right:20px;
+            font-size:30px;
+            cursor:pointer;
+            color:white;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            .hero-content h1{
+                font-size:45px;
+            }
+
+            .hero-content p{
+                font-size:16px;
+            }
+
+            nav{
+                display:none;
+                flex-direction:column;
+                position:absolute;
+                top:90px;
+                right:20px;
+                background:#111;
+                padding:20px;
+                border-radius:10px;
+            }
+
+            .menu{
+                display:block;
+            }
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+}
+
+.logo span{
+    font-size:24px;
+    font-weight:900;
+    color:white;
+    letter-spacing:1px;
+}
+
+/* ABOUT US */
+
+.about-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+/* ABOUT CENTER */
+
+.about-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.about-content{
+    text-align:center;
+    max-width:800px;
+}
+
+.about-content p{
+    text-align:center;
+    margin-bottom:20px;
+    line-height:1.8;
+    color:#ccc;
+    font-size:18px;
+}
+.package{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.package img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.package h3{
+    color:#00ffcc;
+    margin-bottom:10px;
+}
+
+.package p{
+    font-size:18px;
+    margin-bottom:15px;
+ }
+}
+
+/* SERVICES RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .services{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:900px){
+
+    .services{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .services{
+        grid-template-columns:1fr;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+          <img src="images/m.jpeg" alt="Logo">
+
+            <h1><span>MASTERKE PRODUCTION</span></h1>
+
+        </div>
+
+        <div class="menu" onclick="toggleMenu()">☰</div>
+
+        <nav>
+
+            <a href="#home">Home</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#gallery">Gallery</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Creative <span>Studio</span></h1>
+
+            <p>
+                Professional photography, videography,
+                graphic design and editing services.
+            </p>
+
+            <a href="#contact" class="btn">
+                Book Now
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+        <h2 class="title">Our Services</h2>
+ <div class="services">
+
+    <!-- PHOTOGRAPHY -->
+
+    <div class="card" onclick="openPopup('photoPopup')">
+
+        <img src="images/ph.jpg" alt="Photography">
+
+        <div class="card-content">
+
+            <h3>Photography</h3>
+
+            <p>Professional photography services.</p>
+
+        </div>
+
+    </div>
+
+    <!-- VIDEOGRAPHY -->
+
+    <div class="card" onclick="openPopup('videoPopup')">
+
+        <img src="images/vd.jpg" alt="Videography">
+
+        <div class="card-content">
+
+            <h3>Videography</h3>
+
+            <p>Cinematic video production.</p>
+
+        </div>
+
+    </div>
+
+    <!-- GRAPHIC DESIGN -->
+
+    <div class="card" onclick="openPopup('graphicPopup')">
+
+        <img src="images/gr.jpg" alt="Graphic Design">
+
+        <div class="card-content">
+
+            <h3>Graphic Design</h3>
+
+            <p>Logos, posters and branding.</p>
+
+        </div>
+
+    </div>
+
+    <!-- EDITING -->
+
+    <div class="card" onclick="openPopup('editPopup')">
+
+        <img src="images/ed.jpg" alt="Editing">
+
+        <div class="card-content">
+
+            <h3>Editing</h3>
+
+            <p>Professional editing services.</p>
+
+        </div>
+
+    </div>
+
+    <!-- COMPUTER SERVICES -->
+
+    <div class="card" onclick="openPopup('computerPopup')">
+
+        <img src="images/cm.jpg" alt="Computer Services">
+
+        <div class="card-content">
+
+            <h3>Computer Services</h3>
+
+            <p>Software installation, repair and maintenance.</p>
+
+        </div>
+
+    </div>
+
+    <!-- T SHIRT PRINTING -->
+
+    <div class="card" onclick="openPopup('tshirtPopup')">
+
+        <img src="images/ts.jpg" alt="T Shirt Printing">
+
+        <div class="card-content">
+
+            <h3>T Shirt Printing & Dtf Printing</h3>
+
+            <p>Professional t shirt branding and printing.</p>
+
+        </div>
+
+    </div>
+
+    <!-- BANNER PRINTING -->
+
+    <div class="card" onclick="openPopup('bannerPopup')">
+
+        <img src="images/bn.jpeg" alt="Banner Printing">
+
+        <div class="card-content">
+
+            <h3>Banner Printing</h3>
+
+            <p>High quality banner printing services.</p>
+
+        </div>
+
+    </div>
+
+    <!-- STICKER PRINTING -->
+
+    <div class="card" onclick="openPopup('stickerPopup')">
+
+        <img src="images/st.jpg" alt="Sticker Printing">
+
+        <div class="card-content">
+
+            <h3>Sticker Printing</h3>
+
+            <p>Custom sticker design and printing.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- GALLERY -->
+
+    <section id="gallery">
+
+        <h2 class="title">Gallery</h2>
+
+        <div class="gallery">
+
+            <img src="images/p1.jpg" alt="Gallery">
+
+            <img src="images/p.jpg" alt="Gallery">
+
+            <img src="images/t.jpg" alt="Gallery">
+
+            <img src="images/n.jpg" alt="Gallery">
+
+        </div>
+
+    </section>
+
+<section id="about" class="contact">
+
+    <h2 class="title">About Us</h2>
+
+    <div class="about-content">
+
+        <p>
+            Masterke Production is a creative media studio based in Mombasa, Kenya.<br> 
+            We specialize in photography,videography, graphic design, branding and 
+            professional editing services.
+        </p><br>
+
+        <p>
+            Our mission is to create high quality visual content
+            that helps brands, businesses and individuals stand out.
+        </p>
+
+        <p>
+            We turn ideas into professional creative work with
+            passion, innovation and modern technology.
+        </p>
+
+        <a href="#contact" class="btn">
+            Work With Us
+        </a>
+
+    </div>
+
+</section>
+
+<!-- WORK EXPERIENCE -->
+
+<section id="experience" class="contact">
+
+    <h2 class="title">Work Experience</h2>
+
+    <div class="about-content">
+
+        <p>
+            Worked at Graphic World Mombasa as a:
+        </p>
+
+        <p>
+            • Graphic Designer
+        </p>
+
+        <p>
+            • Branding Specialist
+        </p>
+
+        <p>
+            • Machine Operator
+        </p>
+
+        <p>
+            Experienced in:
+        </p>
+
+        <p>
+            Banner Printing, Sticker Branding, 
+            T Shirt Printing, Computer Services,
+            Photo Editing and Video Editing.
+        </p>
+<br>
+<p>
+    With over 5 years of experience,
+    Masterke Production has successfully
+    delivered professional graphic design,<br>
+    branding, printing, photography,
+    videography and computer services
+    to clients across Mombasa and beyond.
+</p>
+        </p>
+    </div>
+</section>
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact">
+
+    <h2 class="title">Contact Us</h2>
+
+    <div class="contact-box">
+
+        <p>
+            <i class="fa-solid fa-phone"></i>
+            +254 742 788 159/+254 738720813
+        </p>
+        <p>
+            <i class="fa-solid fa-envelope"></i>
+            Iddoma12@gmail.com
+        </p>
+        <p>
+            <i class="fa-solid fa-location-dot"></i>
+            Mombasa, Kenya
+        </p>
+        <p>
+            <i class="fa-brands fa-whatsapp"></i>
+            +254 742 788 159
+        </p>
+        <p>
+            <i class="fa-brands fa-instagram"></i>
+            masterkeproduction
+        </p>
+        <p>
+            <i class="fa-brands fa-facebook"></i>
+            Masterke Production
+        </p>
+
+        <a href="https://wa.me/254742788159" class="btn">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            Chat On WhatsApp
+
+        </a>
+
+    </div>
+
+</section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Masterke Studio. All Rights Reserved.
+
+    </footer>
+
+<!-- ================= PHOTOGRAPHY POPUP ================= -->
+
+<div class="popup" id="photoPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('photoPopup')">
+        &times;
+        </span>
+
+        <h2>Photography Packages</h2>
+
+        <div class="package">
+
+            <img src="images/we.jpg" alt="Wedding">
+
+            <h3>Wedding Shoot</h3>
+
+            <p>Ksh 15,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/u.jpg" alt="Outdoor">
+
+            <h3>Outdoor Shoot</h3>
+
+            <p>Ksh 5,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/bh.jpg" alt="Birthday">
+
+            <h3>Birthday Shoot</h3>
+
+            <p>Ksh 4,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= VIDEOGRAPHY POPUP ================= -->
+
+<div class="popup" id="videoPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('videoPopup')">
+        &times;
+        </span>
+
+        <h2>Videography Packages</h2>
+
+        <div class="package">
+
+            <img src="images/mc.jpg" alt="Music Video">
+
+            <h3>Music Video</h3>
+
+            <p>Ksh 30,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/wd.jpg" alt="Wedding">
+
+            <h3>Wedding Coverage</h3>
+
+            <p>Ksh 25,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/ev.jpg" alt="Event">
+
+            <h3>Event Coverage</h3>
+
+            <p>Ksh 15,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= GRAPHIC DESIGN POPUP ================= -->
+
+<div class="popup" id="graphicPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('graphicPopup')">
+        &times;
+        </span>
+
+        <h2>Graphic Design Prices</h2>
+
+        <div class="package">
+
+            <img src="images/lg.jpg" alt="Logo Design">
+
+            <h3>Logo Design</h3>
+
+            <p>Ksh 2,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/ps.jpg" alt="Poster">
+
+            <h3>Poster Design</h3>
+
+            <p>Ksh 1,500</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/br.jpg" alt="Branding">
+
+            <h3>Branding Package</h3>
+
+            <p>Ksh 8,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= EDITING POPUP ================= -->
+
+<div class="popup" id="editPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('editPopup')">
+        &times;
+        </span>
+
+        <h2>Editing Prices</h2>
+
+        <div class="package">
+
+            <img src="images/ed2.jpg" alt="Video Editing">
+
+            <h3>Video Editing</h3>
+
+            <p>Ksh 5,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/p4.jpg" alt="Photo Editing">
+
+            <h3>Photo Editing</h3>
+
+            <p>Ksh 2,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/c.jpg" alt="Cinematic">
+
+            <h3>Cinematic Edit</h3>
+
+            <p>Ksh 7,000</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- COMPUTER SERVICES POPUP -->
+
+<div class="popup" id="computerPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('computerPopup')">
+        &times;
+        </span>
+
+        <h2>Computer Services</h2>
+
+        <div class="package">
+
+            <img src="images/sf.jpg">
+
+            <h3>Software Installation</h3>
+
+            <p>Ksh 1,500</p>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/r.jpg">
+
+            <h3>Computer Repair</h3>
+
+            <p>Ksh 2,500</p>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/Ws.jpg">
+
+            <h3>Windows Installation</h3>
+             <p>Ksh 1,500</p>
+
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- T SHIRT PRINTING POPUP -->
+
+<div class="popup" id="tshirtPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('tshirtPopup')">
+        &times;
+        </span>
+
+        <h2>T Shirt Printing</h2>
+
+        <div class="package">
+
+            <img src="images/pl.jpg">
+
+            <h3>Polo T Shirt Print</h3>
+
+            <p>Ksh 1,500</p>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+        </div>
+
+        <div class="package">
+
+            <img src="images/rn.jpg">
+
+            <h3>Round Neck Print</h3>
+
+            <p>Ksh 1,000</p>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+        </div>
+
+        <div class="package">
+
+            <img src="images/cb.jpg">
+
+            <h3>Custom Branding</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BANNER PRINTING POPUP -->
+
+<div class="popup" id="bannerPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('bannerPopup')">
+        &times;
+        </span>
+
+        <h2>Banner Printing</h2>
+
+        <div class="package">
+
+            <img src="images/rl.jpg">
+
+            <h3>Roll Up Banner</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/xb.jpg">
+
+            <h3>X Banner</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/nr.jpg">
+
+            <h3>Business Banner</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STICKER PRINTING POPUP -->
+
+<div class="popup" id="stickerPopup">
+
+    <div class="popup-content">
+
+        <span class="close"
+        onclick="closePopup('stickerPopup')">
+        &times;
+        </span>
+
+        <h2>Sticker Printing</h2>
+
+        <div class="package">
+
+            <img src="images/cr.jpg">
+
+            <h3>Car Sticker</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/wst.jpg">
+
+            <h3>Window Sticker</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+
+        </div>
+
+        <div class="package">
+
+            <img src="images/sm.jpg">
+
+            <h3>Logo Sticker</h3>
+            <a href="https://wa.me/254742788159"
+            class="btn">
+            Book Now
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleMenu(){
+
+            let nav = document.querySelector("nav");
+
+            if(nav.style.display === "flex"){
+
+                nav.style.display = "none";
+
+            }else{
+
+                nav.style.display = "flex";
+            }
+        }
+
+        function openPopup(id){
+
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function closePopup(id){
+
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Smooth Scroll
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+            link.addEventListener("click", function(e){
+
+                e.preventDefault();
+
+                const target = document.querySelector(
+                    this.getAttribute("href")
+                );
+
+                if(target){
+
+                    target.scrollIntoView({
+                        behavior:"smooth"
+                    });
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
